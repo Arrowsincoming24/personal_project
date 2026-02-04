@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Loans - CashCached</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Gotham:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Binary Matrix Effect */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.15;
+        }
+        
+        .circle-container {
+            overflow: hidden;
+            position: fixed;
+            top: 20px;
+            right: 80px;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            background-color: #000;
+            z-index: 5;
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .main-container {
+            position: relative;
+            z-index: 1;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-right: 360px;
+        }
+        
+        .profile-section {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .profile-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .profile-role {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .card {
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            margin-bottom: 24px;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px 20px 0 0 !important;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .loan-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .loan-card:hover {
+            transform: translateX(10px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-ACTIVE { background: #28a745; color: white; }
+        .status-PENDING { background: #ffc107; color: black; }
+        .status-APPROVED { background: #17a2b8; color: white; }
+        .status-DISBURSED { background: #007bff; color: white; }
+        .status-CLOSED { background: #6c757d; color: white; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            border: none;
+            padding: 15px 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Binary Matrix Canvas -->
+    <canvas id="matrix-canvas"></canvas>
+    
+    <!-- Binary Circle Effect -->
+    <div class="circle-container"></div>
+    
+    <!-- Profile Section -->
+    <div class="profile-section">
+        <div class="profile-avatar">JD</div>
+        <div class="profile-info">
+            <div class="profile-name">John Doe</div>
+            <div class="profile-role">Retail Customer</div>
+        </div>
+        <button class="btn btn-sm btn-outline-light" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-section animate-in">
+            <div>
+                <h1><i class="fas fa-wallet"></i> My Loans Dashboard</h1>
+                <p class="text-muted">Manage your loans and track payments</p>
+            </div>
+            <div>
+                <button class="btn btn-primary" onclick="window.location.href='/loan-calculator'">
+                    <i class="fas fa-calculator"></i> Loan Calculator
+                </button>
+            </div>
+        </div>
+        
+        <!-- Statistics Grid -->
+        <div class="stats-grid animate-in">
+            <div class="stat-card">
+                <div class="stat-label">Active Loans</div>
+                <div class="stat-value" id="activeLoans">0</div>
+                <i class="fas fa-file-invoice-dollar fa-2x" style="opacity: 0.2; position: absolute; right: 20px; bottom: 20px;"></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Borrowed</div>
+                <div class="stat-value" id="totalBorrowed">₹0</div>
+                <i class="fas fa-money-bill-wave fa-2x" style="opacity: 0.2; position: absolute; right: 20px; bottom: 20px;"></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Monthly EMI</div>
+                <div class="stat-value" id="monthlyEmi">₹0</div>
+                <i class="fas fa-calendar-alt fa-2x" style="opacity: 0.2; position: absolute; right: 20px; bottom: 20px;"></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Credit Score</div>
+                <div class="stat-value" id="creditScore">750</div>
+                <i class="fas fa-chart-line fa-2x" style="opacity: 0.2; position: absolute; right: 20px; bottom: 20px;"></i>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="card animate-in">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-list"></i> My Loan Applications</h4>
+                <button class="btn btn-light" onclick="showApplyModal()">
+                    <i class="fas fa-plus"></i> Apply for Loan
+                </button>
+            </div>
+            <div class="card-body">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#active">Active Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#pending">Pending</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#history">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#products">Available Products</a>
+                    </li>
+                </ul>
+                
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="active">
+                        <div id="activeLoansContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="pending">
+                        <div id="pendingLoansContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="history">
+                        <div id="historyContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="products">
+                        <div id="productsContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Analytics Card -->
+        <div class="card animate-in">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-chart-pie"></i> Loan Analytics</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="loanBreakdownChart"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <canvas id="paymentTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Binary Matrix Effect
+        let canvas = document.getElementById('matrix-canvas'),
+            ctx = canvas.getContext('2d'),
+            letters = '010110',
+            height = canvas.height = window.innerHeight,
+            width = canvas.width = window.innerWidth,
+            font_size = 10,
+            columns = width / font_size,
+            drops = [],
+            frame = 1;
+
+        letters = letters.split("");
+
+        for(let i = 0; i < columns; i++){
+            drops[i] = 1;
+        }
+
+        clear();
+
+        function draw(){
+            if(frame == 1){
+                clear();
+                showLetters();
+            }else if(frame == 2){
+                frame = 0;
+            }
+            frame++;
+            window.requestAnimationFrame(draw);
+        }
+
+        function showLetters(){
+            ctx.fillStyle = "#fff";
+            ctx.font = font_size + "px Gotham";
+            
+            for(let i = 0; i < drops.length; i++){ 
+                let text = letters[Math.floor(Math.random()*letters.length)];
+                let textPosY = drops[i] * font_size; 
+                ctx.fillText(text, i*font_size, textPosY); 
+                
+                if(textPosY > height && Math.random() > 0.956){
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        function clear(){
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        window.requestAnimationFrame(draw);
+        
+        window.addEventListener('resize', function(){
+            height = canvas.height = window.innerHeight;
+            width = canvas.width = window.innerWidth;
+            columns = width / font_size;
+        });
+        
+        // Load user loans
+        async function loadLoans() {
+            try {
+                const userId = 1; // Get from session
+                const response = await fetch(`/api/lending/subscriptions/user/${userId}`);
+                const loans = await response.json();
+                
+                displayLoans(loans);
+                updateStatistics(loans);
+            } catch (error) {
+                console.error('Error loading loans:', error);
+            }
+        }
+        
+        function displayLoans(loans) {
+            const activeContainer = document.getElementById('activeLoansContainer');
+            const pendingContainer = document.getElementById('pendingLoansContainer');
+            const historyContainer = document.getElementById('historyContainer');
+            
+            const activeLoans = loans.filter(l => l.status === 'ACTIVE' || l.status === 'DISBURSED');
+            const pendingLoans = loans.filter(l => l.status === 'PENDING' || l.status === 'APPROVED');
+            const closedLoans = loans.filter(l => l.status === 'CLOSED' || l.status === 'REJECTED');
+            
+            activeContainer.innerHTML = activeLoans.map(loan => createLoanCard(loan)).join('');
+            pendingContainer.innerHTML = pendingLoans.map(loan => createLoanCard(loan)).join('');
+            historyContainer.innerHTML = closedLoans.map(loan => createLoanCard(loan)).join('');
+        }
+        
+        function createLoanCard(loan) {
+            const progress = ((loan.tenureMonths - getRemainingMonths(loan)) / loan.tenureMonths * 100).toFixed(1);
+            
+            return `
+                <div class="loan-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h5>${loan.lendingProduct?.productName || 'Loan'}</h5>
+                            <span class="status-badge status-${loan.status}">${loan.status}</span>
+                        </div>
+                        <div class="text-end">
+                            <div class="text-muted small">Loan Amount</div>
+                            <h4>₹${parseFloat(loan.loanAmount).toLocaleString('en-IN')}</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="text-muted small">Monthly EMI</div>
+                            <div class="fw-bold">₹${parseFloat(loan.monthlyEmi).toLocaleString('en-IN')}</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted small">Interest Rate</div>
+                            <div class="fw-bold">${loan.interestRate}% p.a.</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted small">Tenure</div>
+                            <div class="fw-bold">${loan.tenureMonths} months</div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-muted small">Total Interest</div>
+                            <div class="fw-bold">₹${parseFloat(loan.totalInterest).toLocaleString('en-IN')}</div>
+                        </div>
+                    </div>
+                    ${loan.status === 'ACTIVE' || loan.status === 'DISBURSED' ? `
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="text-muted small mt-2">${progress}% completed</div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        function getRemainingMonths(loan) {
+            if (!loan.disbursementDate) return loan.tenureMonths;
+            const start = new Date(loan.disbursementDate);
+            const now = new Date();
+            const monthsElapsed = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+            return Math.max(0, loan.tenureMonths - monthsElapsed);
+        }
+        
+        function updateStatistics(loans) {
+            const activeLoans = loans.filter(l => l.status === 'ACTIVE' || l.status === 'DISBURSED');
+            const totalBorrowed = activeLoans.reduce((sum, l) => sum + parseFloat(l.loanAmount || 0), 0);
+            const monthlyEmi = activeLoans.reduce((sum, l) => sum + parseFloat(l.monthlyEmi || 0), 0);
+            
+            document.getElementById('activeLoans').textContent = activeLoans.length;
+            document.getElementById('totalBorrowed').textContent = '₹' + totalBorrowed.toLocaleString('en-IN');
+            document.getElementById('monthlyEmi').textContent = '₹' + monthlyEmi.toLocaleString('en-IN');
+        }
+        
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/lending/products/active');
+                const products = await response.json();
+                displayProducts(products);
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+        
+        function displayProducts(products) {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = products.map(product => `
+                <div class="loan-card">
+                    <h5>${product.productName}</h5>
+                    <p class="text-muted">${product.description || ''}</p>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="text-muted small">Loan Range</div>
+                            <div>₹${product.minLoanAmount} - ₹${product.maxLoanAmount}</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted small">Interest Rate</div>
+                            <div>${product.interestRate}% p.a.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-muted small">Tenure</div>
+                            <div>${product.minTenureMonths} - ${product.maxTenureMonths} months</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="applyForLoan(${product.id})">
+                        Apply Now
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function logout() {
+            window.location.href = '/logout';
+        }
+        
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLoans();
+            loadProducts();
+        });
+    </script>
+</body>
+</html>

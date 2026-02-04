@@ -1,0 +1,35 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Emerald Gem Icon -->
+  <g transform="translate(10, 10)">
+    <!-- Main gem shape -->
+    <path d="M20 5 L30 15 L20 35 L10 15 Z" fill="url(#emeraldGradient)" stroke="#10b981" stroke-width="1.5"/>
+    <path d="M20 5 L25 10 L20 15 L15 10 Z" fill="#34d399" opacity="0.8"/>
+    <path d="M10 15 L15 20 L20 35 Z" fill="#059669" opacity="0.6"/>
+    <path d="M30 15 L25 20 L20 35 Z" fill="#047857" opacity="0.6"/>
+    
+    <!-- Shine effect -->
+    <path d="M18 8 L22 8 L20 12 Z" fill="white" opacity="0.4"/>
+    <circle cx="16" cy="18" r="2" fill="white" opacity="0.3"/>
+  </g>
+  
+  <!-- EMERALD Text -->
+  <text x="50" y="35" font-family="'Inter', sans-serif" font-size="24" font-weight="700" fill="url(#textGradient)" letter-spacing="2">
+    EMERALD
+  </text>
+  <text x="50" y="48" font-family="'Inter', sans-serif" font-size="8" fill="#6ee7b7" letter-spacing="3" opacity="0.8">
+    PREMIUM BANKING
+  </text>
+  
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#34d399;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6ee7b7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6ee7b7;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+</svg>

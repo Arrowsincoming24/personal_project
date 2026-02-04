@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EMERALD Banking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.25) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.2) 0%, transparent 50%);
+            z-index: 0;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.8)); }
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #10b981;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding: 120px 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-section {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .content-section h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #10b981;
+        }
+        
+        .content-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.2);
+        }
+        
+        .info-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #10b981;
+        }
+        
+        .info-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .highlight {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .compliance-badges {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.1));
+            border: 1px solid #10b981;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="/fd-simulator/cashcached" class="logo">
+                <div class="logo-icon">💎</div>
+                <div class="logo-text">EMERALD</div>
+            </a>
+            <div class="nav-links">
+                <a href="/fd-simulator/cashcached">Home</a>
+                <a href="/fd-simulator/about">About</a>
+                <a href="/fd-simulator/login">Login</a>
+                <a href="/fd-simulator/register" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1>About EMERALD Banking</h1>
+            <p>India's Premier Digital Banking Platform - Established 2025</p>
+        </div>
+        
+        <!-- Company Overview -->
+        <div class="content-section">
+            <h2>🏢 Who We Are</h2>
+            <p>
+                <span class="highlight">EMERALD Banking</span> is India's leading digital-first banking platform, established in <span class="highlight">2025</span> with a vision to revolutionize the banking experience for millions of Indians. Headquartered in the heart of Mumbai's financial district at <span class="highlight">Nariman Point</span>, we combine cutting-edge technology with traditional banking values to deliver exceptional financial services.
+            </p>
+            <p>
+                Our state-of-the-art headquarters at Nariman Point, Mumbai, serves as the nerve center for our nationwide operations, housing our technology teams, customer service centers, and executive leadership.
+            </p>
+        </div>
+        
+        <!-- Location & Contact -->
+        <div class="content-section">
+            <h2>📍 Our Headquarters</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-building"></i> Corporate Office</h3>
+                    <p>
+                        EMERALD Banking Limited<br>
+                        Nariman Point<br>
+                        Mumbai, Maharashtra 400021<br>
+                        India
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-phone"></i> Contact Us</h3>
+                    <p>
+                        Phone: +91 22 6789 0000<br>
+                        Email: info@emeraldbank.in<br>
+                        Support: support@emeraldbank.in<br>
+                        24/7 Customer Care
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-calendar"></i> Established</h3>
+                    <p>
+                        Founded: January 2025<br>
+                        RBI License: 2025/MB/001<br>
+                        SEBI Registration: INB000000001<br>
+                        ISO 27001:2022 Certified
+                    </p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-users"></i> Our Reach</h3>
+                    <p>
+                        50,000+ Customers<br>
+                        Pan-India Operations<br>
+                        ₹500+ Crore AUM<br>
+                        24/7 Digital Services
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Regulatory Compliance -->
+        <div class="content-section">
+            <h2>✅ Regulatory Compliance</h2>
+            <p>
+                EMERALD Banking operates under the strict regulatory framework of the <span class="highlight">Reserve Bank of India (RBI)</span> and complies with all banking regulations, guidelines, and best practices mandated by Indian financial authorities.
+            </p>
+            
+            <div class="compliance-badges">
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    RBI Approved
+                </div>
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    SEBI Registered
+                </div>
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    ISO 27001 Certified
+                </div>
+                <div class="badge">
+                    <i class="fas fa-certificate"></i>
+                    PCI DSS Compliant
+                </div>
+                <div class="badge">
+                    <i class="fas fa-university"></i>
+                    DICGC Insured
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px;">
+                <strong>Key Compliance Areas:</strong>
+            </p>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ KYC/AML Guidelines as per RBI Master Direction</li>
+                <li>✓ PMLA (Prevention of Money Laundering Act) Compliance</li>
+                <li>✓ FEMA (Foreign Exchange Management Act) Adherence</li>
+                <li>✓ Banking Regulation Act, 1949</li>
+                <li>✓ IT Act, 2000 and Data Protection Laws</li>
+                <li>✓ DICGC (Deposit Insurance) Coverage up to ₹5 Lakhs</li>
+            </ul>
+        </div>
+        
+        <!-- Our Mission -->
+        <div class="content-section">
+            <h2>🎯 Our Mission</h2>
+            <p>
+                To democratize banking in India by providing accessible, secure, and innovative financial services that empower individuals and businesses to achieve their financial goals. We leverage technology to eliminate traditional banking barriers while maintaining the highest standards of security and regulatory compliance.
+            </p>
+        </div>
+        
+        <!-- Our Services -->
+        <div class="content-section">
+            <h2>💼 Our Services</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Fixed Deposits</h3>
+                    <p>Competitive interest rates with flexible tenure options from 6 months to 10 years.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Personal Loans</h3>
+                    <p>Quick approval loans up to ₹50 lakhs with minimal documentation.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Corporate Banking</h3>
+                    <p>Tailored solutions for businesses including Line of Credit and term loans.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Digital Payments</h3>
+                    <p>UPI, NEFT, RTGS, IMPS - all payment modes available 24/7.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Security -->
+        <div class="content-section">
+            <h2>🔒 Security & Trust</h2>
+            <p>
+                Your security is our top priority. We employ bank-grade 256-bit encryption, multi-factor authentication, and continuous monitoring to protect your financial data. All transactions are secured and comply with RBI's cybersecurity framework.
+            </p>
+            <p>
+                Our deposits are insured by <span class="highlight">DICGC (Deposit Insurance and Credit Guarantee Corporation)</span> up to ₹5 lakhs per depositor, providing you with additional peace of mind.
+            </p>
+        </div>
+        
+        <!-- Environmental Commitment -->
+        <div class="content-section">
+            <h2>🌱 Commitment to Clean Environment</h2>
+            <p>
+                At EMERALD Banking, we believe in sustainable banking practices that protect our planet for future generations. We are committed to reducing our carbon footprint and promoting environmental consciousness in all our operations.
+            </p>
+            
+            <div class="info-grid" style="margin-top: 30px;">
+                <div class="info-card">
+                    <h3><i class="fas fa-leaf"></i> Paperless Banking</h3>
+                    <p>100% digital operations with zero paper statements. All documents are available electronically, saving millions of trees annually.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-solar-panel"></i> Green Energy</h3>
+                    <p>Our Mumbai headquarters runs on 100% renewable energy. Solar panels power our data centers and offices.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-recycle"></i> Carbon Neutral</h3>
+                    <p>We offset 100% of our carbon emissions through verified environmental projects across India.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-tree"></i> Green Loans</h3>
+                    <p>Special interest rates for eco-friendly purchases: electric vehicles, solar panels, and green homes.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cultural Commitment -->
+        <div class="content-section">
+            <h2>🇮🇳 Supporting Indian Culture & Heritage</h2>
+            <p>
+                EMERALD Banking is deeply rooted in Indian values and committed to preserving and promoting our rich cultural heritage. We actively support initiatives that strengthen Indian culture, traditions, and local communities.
+            </p>
+            
+            <div class="info-grid" style="margin-top: 30px;">
+                <div class="info-card">
+                    <h3><i class="fas fa-hands-helping"></i> Local Artisan Support</h3>
+                    <p>We provide microfinance and business loans to traditional artisans and craftspeople across India, helping preserve ancient crafts.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Education Initiatives</h3>
+                    <p>Scholarships for students from rural areas to pursue higher education. Special focus on preserving regional languages and arts.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-landmark"></i> Heritage Conservation</h3>
+                    <p>1% of our annual profits go towards restoration and maintenance of historical monuments and cultural sites.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3><i class="fas fa-users"></i> Community Banking</h3>
+                    <p>Financial inclusion programs for underserved communities. Banking services in 15+ regional languages.</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px;">
+                <strong>Our Cultural Initiatives:</strong>
+            </p>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ Supporting local festivals and cultural events across India</li>
+                <li>✓ Promoting traditional Indian arts through sponsorships</li>
+                <li>✓ Financial literacy programs in rural areas</li>
+                <li>✓ Partnerships with NGOs working on cultural preservation</li>
+                <li>✓ Special banking products for farmers and agricultural workers</li>
+                <li>✓ Celebrating diversity: Services available in Hindi, English, Tamil, Telugu, Bengali, Marathi, and more</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

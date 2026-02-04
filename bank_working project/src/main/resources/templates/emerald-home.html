@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMERALD - Premium Banking Excellence</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Animated gradient background - MORE VISIBLE */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.25) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(110, 231, 183, 0.15) 0%, transparent 50%);
+            z-index: 0;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { 
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: scale(1.1) rotate(5deg);
+            }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: float-particle 20s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px);
+            }
+            50% {
+                transform: translateY(-50px) translateX(-30px);
+            }
+            75% {
+                transform: translateY(-150px) translateX(20px);
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(16, 185, 129, 0); }
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #10b981;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #10b981;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid #10b981;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 40px 60px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        /* Features Section */
+        .section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.2);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #10b981;
+        }
+        
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        /* Calculator Section */
+        .calculator-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 30px;
+            padding: 60px;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            margin: 80px 0;
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .tab-btn {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 15px 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #000;
+            border-color: transparent;
+        }
+        
+        .calculator-content {
+            display: none;
+        }
+        
+        .calculator-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .calc-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .input-group label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .input-group input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .calc-result {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.05));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .result-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .result-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .result-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(16, 185, 129, 0.1);
+            padding: 60px 40px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .footer-links h4 {
+            color: #10b981;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #10b981;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            .calc-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient">
+        <!-- Floating Particles -->
+        <div class="particle" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="top: 20%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="top: 40%; left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="top: 60%; left: 70%; animation-delay: 6s;"></div>
+        <div class="particle" style="top: 80%; left: 20%; animation-delay: 8s;"></div>
+        <div class="particle" style="top: 30%; left: 90%; animation-delay: 10s;"></div>
+        <div class="particle" style="top: 70%; left: 50%; animation-delay: 12s;"></div>
+        <div class="particle" style="top: 50%; left: 15%; animation-delay: 14s;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">💎</div>
+                <div class="logo-text">EMERALD</div>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#calculators">Calculators</a>
+                <a href="/fd-simulator/about">About</a>
+                <a href="/fd-simulator/login" class="btn-secondary">Login</a>
+                <a href="/fd-simulator/register" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Banking<br/>Redefined</h1>
+            <p class="hero-subtitle">Experience the future of banking with EMERALD. Fixed deposits, loans, and wealth management - all in one elegant platform.</p>
+            <div class="hero-cta">
+                <a href="/fd-simulator/register" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Start Your Journey
+                </a>
+                <a href="#calculators" class="btn-secondary">
+                    <i class="fas fa-calculator"></i> Try Calculators
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <h2 class="section-title">Why Choose EMERALD?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-piggy-bank"></i></div>
+                <h3>Fixed Deposits</h3>
+                <p>Secure your future with competitive interest rates and flexible tenure options. Start from as low as ₹10,000.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3>Personal Loans</h3>
+                <p>Quick approval, minimal documentation. Get loans up to ₹50 lakhs with attractive interest rates.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-building"></i></div>
+                <h3>Corporate Banking</h3>
+                <p>Tailored solutions for businesses. Line of credit, term loans, and working capital financing.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Secure & Trusted</h3>
+                <p>Bank-grade security with 256-bit encryption. Your money and data are always protected.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Digital First</h3>
+                <p>Manage everything from your phone. Real-time updates, instant transfers, 24/7 access.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated team is always here to help. Chat, call, or email - we're just a click away.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Calculator Section -->
+    <section class="section" id="calculators">
+        <h2 class="section-title">Financial Calculators</h2>
+        <div class="calculator-section">
+            <div class="calculator-tabs">
+                <button class="tab-btn active" onclick="switchTab('fd')">
+                    <i class="fas fa-piggy-bank"></i> FD Calculator
+                </button>
+                <button class="tab-btn" onclick="switchTab('loan')">
+                    <i class="fas fa-calculator"></i> Loan Calculator
+                </button>
+            </div>
+            
+            <!-- FD Calculator -->
+            <div class="calculator-content active" id="fd-calc">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label>Currency</label>
+                            <select id="fdCurrency" onchange="calculateFD()" style="width: 100%; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; color: #fff; font-size: 16px;">
+                                <option value="INR">INR (₹)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="SGD">SGD (S$)</option>
+                                <option value="AUD">AUD (A$)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Deposit Amount</label>
+                            <input type="number" id="fdAmount" value="100000" oninput="calculateFD()">
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (%)</label>
+                            <input type="number" id="fdRate" value="7.5" step="0.1" oninput="calculateFD()">
+                        </div>
+                        <div class="input-group">
+                            <label>Tenure (Months)</label>
+                            <input type="number" id="fdTenure" value="12" oninput="calculateFD()">
+                        </div>
+                        <button class="btn-primary" onclick="window.location.href='/fd-simulator/fd-calculator'">
+                            Open Advanced Calculator
+                        </button>
+                    </div>
+                    <div class="calc-result">
+                        <div class="result-label">Maturity Amount</div>
+                        <div class="result-value" id="fdMaturity">₹1,07,500</div>
+                        <div class="result-details">
+                            <div class="result-row">
+                                <span>Principal</span>
+                                <span id="fdPrincipal">₹1,00,000</span>
+                            </div>
+                            <div class="result-row">
+                                <span>Interest Earned</span>
+                                <span id="fdInterest">₹7,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Loan Calculator -->
+            <div class="calculator-content" id="loan-calc">
+                <div class="calc-grid">
+                    <div class="calc-inputs">
+                        <div class="input-group">
+                            <label>Currency</label>
+                            <select id="loanCurrency" onchange="calculateLoan()" style="width: 100%; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; color: #fff; font-size: 16px;">
+                                <option value="INR">INR (₹)</option>
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                                <option value="JPY">JPY (¥)</option>
+                                <option value="CNY">CNY (¥)</option>
+                                <option value="SGD">SGD (S$)</option>
+                                <option value="AUD">AUD (A$)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Loan Type</label>
+                            <select id="loanType" onchange="calculateLoan()" style="width: 100%; padding: 15px 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; color: #fff; font-size: 16px;">
+                                <option value="personal">Personal Loan</option>
+                                <option value="home">Home Loan</option>
+                                <option value="auto">Auto Loan</option>
+                                <option value="education">Education Loan</option>
+                                <option value="business">Business Loan</option>
+                                <option value="gold">Gold Loan</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Loan Amount</label>
+                            <input type="number" id="loanAmount" value="500000" oninput="calculateLoan()">
+                        </div>
+                        <div class="input-group">
+                            <label>Interest Rate (%)</label>
+                            <input type="number" id="loanRate" value="10.5" step="0.1" oninput="calculateLoan()">
+                        </div>
+                        <div class="input-group">
+                            <label>Tenure (Months)</label>
+                            <input type="number" id="loanTenure" value="60" oninput="calculateLoan()">
+                        </div>
+                        <button class="btn-primary" onclick="window.location.href='/fd-simulator/loan-calculator'">
+                            Open Advanced Calculator
+                        </button>
+                    </div>
+                    <div class="calc-result">
+                        <div class="result-label">Monthly EMI</div>
+                        <div class="result-value" id="loanEMI">₹10,624</div>
+                        <div class="result-details">
+                            <div class="result-row">
+                                <span>Principal</span>
+                                <span id="loanPrincipal">₹5,00,000</span>
+                            </div>
+                            <div class="result-row">
+                                <span>Total Interest</span>
+                                <span id="loanInterest">₹1,37,440</span>
+                            </div>
+                            <div class="result-row">
+                                <span>Total Amount</span>
+                                <span id="loanTotal">₹6,37,440</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">₹500Cr+</div>
+                <div class="stat-label">Deposits Managed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">50K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">7.5%</div>
+                <div class="stat-label">Average Returns</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Customer Support</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">💎</div>
+                    <div class="logo-text">EMERALD</div>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.6);">Premium banking excellence. Secure, trusted, and always at your service.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="#">Fixed Deposits</a>
+                <a href="#">Personal Loans</a>
+                <a href="#">Corporate Banking</a>
+                <a href="#">Wealth Management</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="#">Help Center</a>
+                <a href="#">API Docs</a>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EMERALD Banking. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function switchTab(tab) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.tab-btn').classList.add('active');
+            
+            // Update content
+            document.querySelectorAll('.calculator-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tab + '-calc').classList.add('active');
+        }
+        
+        function calculateFD() {
+            const amount = parseFloat(document.getElementById('fdAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('fdRate').value) || 0;
+            const tenure = parseFloat(document.getElementById('fdTenure').value) || 0;
+            
+            const interest = (amount * rate * tenure) / (12 * 100);
+            const maturity = amount + interest;
+            
+            document.getElementById('fdPrincipal').textContent = '₹' + amount.toLocaleString('en-IN');
+            document.getElementById('fdInterest').textContent = '₹' + Math.round(interest).toLocaleString('en-IN');
+            document.getElementById('fdMaturity').textContent = '₹' + Math.round(maturity).toLocaleString('en-IN');
+        }
+        
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
+            const tenure = parseFloat(document.getElementById('loanTenure').value) || 0;
+            
+            const emi = principal * rate * Math.pow(1 + rate, tenure) / (Math.pow(1 + rate, tenure) - 1);
+            const totalAmount = emi * tenure;
+            const totalInterest = totalAmount - principal;
+            
+            document.getElementById('loanPrincipal').textContent = '₹' + principal.toLocaleString('en-IN');
+            document.getElementById('loanEMI').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('loanInterest').textContent = '₹' + Math.round(totalInterest).toLocaleString('en-IN');
+            document.getElementById('loanTotal').textContent = '₹' + Math.round(totalAmount).toLocaleString('en-IN');
+        }
+        
+        // Initialize calculations
+        calculateFD();
+        calculateLoan();
+    </script>
+</body>
+</html>

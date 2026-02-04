@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - EMERALD Admin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* SEXY Fluid Background Animation */
+        .fluid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(45deg, #000000, #0a0a0a);
+        }
+        
+        .fluid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float-orb 25s infinite ease-in-out;
+            opacity: 0.3;
+        }
+        
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #10b981, transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #34d399, transparent);
+            top: 40%;
+            right: -150px;
+            animation-delay: 8s;
+        }
+        
+        .orb-3 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #6ee7b7, transparent);
+            bottom: -200px;
+            left: 40%;
+            animation-delay: 16s;
+        }
+        
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(120px, -120px) scale(1.3) rotate(120deg);
+            }
+            66% {
+                transform: translate(-80px, 80px) scale(0.8) rotate(240deg);
+            }
+        }
+        
+        /* Glass Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(30px);
+            border-right: 1px solid rgba(16, 185, 129, 0.2);
+            z-index: 100;
+            padding: 30px 0;
+            overflow-y: auto;
+        }
+        
+        .logo-section {
+            padding: 0 30px 30px;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.8));
+            }
+            50% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 30px rgba(16, 185, 129, 1));
+            }
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+        
+        .nav-icon {
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-title h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+            transform: translateY(-2px);
+        }
+        
+        /* Search & Filter Bar */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.05);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        
+        .filter-select {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            min-width: 150px;
+        }
+        
+        /* Users Table */
+        .users-table-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+        
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .users-table thead th {
+            padding: 15px;
+            text-align: left;
+            color: #10b981;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .users-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out both;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .users-table tbody tr:hover {
+            background: rgba(16, 185, 129, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .users-table tbody td {
+            padding: 18px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .role-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .role-admin {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .role-customer {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .role-corporate {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+        }
+        
+        .action-btn-edit {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .action-btn-edit:hover {
+            background: rgba(16, 185, 129, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .action-btn-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .action-btn-delete:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .spinner {
+            border: 3px solid rgba(16, 185, 129, 0.1);
+            border-top: 3px solid #10b981;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fluid Background -->
+    <div class="fluid-bg">
+        <div class="fluid-orb orb-1"></div>
+        <div class="fluid-orb orb-2"></div>
+        <div class="fluid-orb orb-3"></div>
+    </div>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo">
+                <div class="logo-icon">💎</div>
+                <div class="logo-text">EMERALD</div>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/dashboard" class="nav-link">
+                    <i class="fas fa-home nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/products" class="nav-link">
+                    <i class="fas fa-box nav-icon"></i>
+                    <span>FD Products</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/lending" class="nav-link">
+                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                    <span>Lending Products</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/users" class="nav-link active">
+                    <i class="fas fa-users nav-icon"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/analytics" class="nav-link">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/logout" class="nav-link">
+                    <i class="fas fa-sign-out-alt nav-icon"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-title">
+                <h1>👥 User Management</h1>
+                <p class="header-subtitle">Manage all system users and their permissions</p>
+            </div>
+            <div class="header-actions">
+                <a href="/fd-simulator/admin/dashboard" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <button class="btn btn-primary" onclick="createNewUser()">
+                    <i class="fas fa-user-plus"></i> Create New User
+                </button>
+            </div>
+        </header>
+        
+        <!-- Search & Filter -->
+        <div class="search-bar">
+            <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search users by name, email, or username..." oninput="filterUsers()">
+            <select class="filter-select" id="roleFilter" onchange="filterUsers()">
+                <option value="">All Roles</option>
+                <option value="ADMIN">Admin</option>
+                <option value="RETAIL_CUSTOMER">Retail Customer</option>
+                <option value="CORPORATE_CUSTOMER">Corporate Customer</option>
+            </select>
+        </div>
+        
+        <!-- Users Table -->
+        <div class="users-table-container">
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+                <p>Loading users...</p>
+            </div>
+            
+            <div id="usersTableWrapper" style="display: none;">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Currency</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        let allUsers = [];
+        
+        async function loadUsers() {
+            try {
+                const response = await fetch('/fd-simulator/api/admin/users');
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load users');
+                }
+                
+                allUsers = await response.json();
+                displayUsers(allUsers);
+                
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('usersTableWrapper').style.display = 'block';
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('loadingState').innerHTML = `
+                    <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #ef4444; margin-bottom: 20px;"></i>
+                    <p style="color: #ef4444;">Failed to load users</p>
+                    <p style="font-size: 12px; margin-top: 10px;">${error.message}</p>
+                    <button class="btn btn-primary" onclick="loadUsers()" style="margin-top: 20px;">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                `;
+            }
+        }
+        
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const tr = document.createElement('tr');
+                tr.style.animationDelay = `${index * 0.05}s`;
+                
+                const initials = user.username ? user.username.substring(0, 2).toUpperCase() : 'U';
+                const roleClass = user.role === 'ADMIN' ? 'role-admin' : 
+                                 user.role === 'CORPORATE_CUSTOMER' ? 'role-corporate' : 'role-customer';
+                const roleName = user.role === 'RETAIL_CUSTOMER' ? 'Retail' : 
+                                user.role === 'CORPORATE_CUSTOMER' ? 'Corporate' : 'Admin';
+                
+                tr.innerHTML = `
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="user-avatar">${initials}</div>
+                            <div>
+                                <div style="font-weight: 600;">${user.username || 'N/A'}</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5);">ID: ${user.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email || 'N/A'}</td>
+                    <td>${user.phoneNumber || 'N/A'}</td>
+                    <td><span class="role-badge ${roleClass}">${roleName}</span></td>
+                    <td>${user.preferredCurrency || 'INR'}</td>
+                    <td>
+                        <button class="action-btn action-btn-edit" onclick="editUser(${user.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn action-btn-delete" onclick="deleteUser(${user.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            
+            const filtered = allUsers.filter(user => {
+                const matchesSearch = !searchTerm || 
+                    (user.username && user.username.toLowerCase().includes(searchTerm)) ||
+                    (user.email && user.email.toLowerCase().includes(searchTerm));
+                
+                const matchesRole = !roleFilter || user.role === roleFilter;
+                
+                return matchesSearch && matchesRole;
+            });
+            
+            displayUsers(filtered);
+        }
+        
+        function editUser(id) {
+            alert('Edit user functionality coming soon! User ID: ' + id);
+        }
+        
+        function deleteUser(id) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                alert('Delete user functionality coming soon! User ID: ' + id);
+            }
+        }
+        
+        function createNewUser() {
+            window.location.href = '/fd-simulator/register';
+        }
+        
+        // Load users on page load
+        loadUsers();
+    </script>
+</body>
+</html>

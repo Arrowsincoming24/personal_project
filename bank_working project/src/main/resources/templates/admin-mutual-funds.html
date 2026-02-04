@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutual Funds Management - Sterling International Bank</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Fluid Background */
+        .fluid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(45deg, #000000, #0a0a0a);
+        }
+        
+        .fluid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float-orb 25s infinite ease-in-out;
+            opacity: 0.3;
+        }
+        
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #1e40af, transparent);
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #3b82f6, transparent);
+            top: 40%;
+            right: -150px;
+            animation-delay: 8s;
+        }
+        
+        .orb-3 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #d97706, transparent);
+            bottom: -200px;
+            left: 40%;
+            animation-delay: 16s;
+        }
+        
+        @keyframes float-orb {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(120px, -120px) scale(1.3) rotate(120deg);
+            }
+            66% {
+                transform: translate(-80px, 80px) scale(0.8) rotate(240deg);
+            }
+        }
+        
+        /* Glass Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(30px);
+            border-right: 1px solid rgba(59, 130, 246, 0.2);
+            z-index: 100;
+            padding: 30px 0;
+            overflow-y: auto;
+        }
+        
+        .logo-section {
+            padding: 0 30px 30px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 15px rgba(30, 64, 175, 0.8));
+            }
+            50% {
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 30px rgba(59, 130, 246, 1));
+            }
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 30px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+        
+        .nav-icon {
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-title h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e40af, #3b82f6, #d97706);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.2), rgba(59, 130, 246, 0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #3b82f6;
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #3b82f6, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .stat-change {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .stat-change.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .stat-change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        /* Products Table */
+        .products-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .products-table thead th {
+            padding: 15px;
+            text-align: left;
+            color: #3b82f6;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .products-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out both;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .products-table tbody tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .products-table tbody td {
+            padding: 18px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .action-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+        }
+        
+        .action-btn-edit {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+        
+        .action-btn-edit:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .action-btn-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .action-btn-delete:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .spinner {
+            border: 3px solid rgba(59, 130, 246, 0.1);
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fluid Background -->
+    <div class="fluid-bg">
+        <div class="fluid-orb orb-1"></div>
+        <div class="fluid-orb orb-2"></div>
+        <div class="fluid-orb orb-3"></div>
+    </div>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">STERLING</div>
+            </div>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/dashboard" class="nav-link">
+                    <i class="fas fa-home nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/deposits" class="nav-link">
+                    <i class="fas fa-piggy-bank nav-icon"></i>
+                    <span>Deposits</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/lending" class="nav-link">
+                    <i class="fas fa-hand-holding-usd nav-icon"></i>
+                    <span>Lending</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/mutual-funds" class="nav-link active">
+                    <i class="fas fa-chart-line nav-icon"></i>
+                    <span>Mutual Funds</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/insurance" class="nav-link">
+                    <i class="fas fa-shield-alt nav-icon"></i>
+                    <span>Insurance</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/users" class="nav-link">
+                    <i class="fas fa-users nav-icon"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/admin/analytics" class="nav-link">
+                    <i class="fas fa-chart-bar nav-icon"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/fd-simulator/logout" class="nav-link">
+                    <i class="fas fa-sign-out-alt nav-icon"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-title">
+                <h1>📈 Mutual Funds Management</h1>
+                <p class="header-subtitle">Manage mutual fund portfolio and customer investments</p>
+            </div>
+            <div class="header-actions">
+                <a href="/fd-simulator/admin/dashboard" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <button class="btn btn-primary" onclick="createNewFund()">
+                    <i class="fas fa-plus"></i> Add New Fund
+                </button>
+            </div>
+        </header>
+        
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-value" id="totalFunds">0</div>
+                <div class="stat-label">Total Mutual Funds</div>
+                <span class="stat-change positive">+15% this month</span>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value" id="activeInvestments">0</div>
+                <div class="stat-label">Active Investments</div>
+                <span class="stat-change positive">+22% this month</span>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-value" id="totalAUM">₹0</div>
+                <div class="stat-label">Total AUM</div>
+                <span class="stat-change positive">+18% this month</span>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-value">14.5%</div>
+                <div class="stat-label">Average Returns</div>
+                <span class="stat-change positive">+2.1% this month</span>
+            </div>
+        </div>
+        
+        <!-- Products Table -->
+        <div class="products-container">
+            <div class="section-header">
+                <h2 class="section-title">Mutual Funds Portfolio</h2>
+                <button class="btn btn-secondary" onclick="refreshFunds()">
+                    <i class="fas fa-sync"></i> Refresh
+                </button>
+            </div>
+            
+            <div id="loadingState" class="loading">
+                <div class="spinner"></div>
+                <p>Loading mutual funds...</p>
+            </div>
+            
+            <div id="fundsTableWrapper" style="display: none;">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Fund Name</th>
+                            <th>Category</th>
+                            <th>NAV</th>
+                            <th>Min. Investment</th>
+                            <th>1Y Returns</th>
+                            <th>Risk Level</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fundsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        let allFunds = [];
+        
+        // Mock mutual funds data
+        const mockMutualFunds = [
+            {
+                id: 1,
+                fundName: "Sterling Equity Growth Fund",
+                category: "Equity",
+                nav: 245.67,
+                minInvestment: 500,
+                oneYearReturns: 18.5,
+                riskLevel: "High",
+                status: "ACTIVE"
+            },
+            {
+                id: 2,
+                fundName: "Sterling Bluechip Fund",
+                category: "Equity",
+                nav: 189.23,
+                minInvestment: 1000,
+                oneYearReturns: 15.2,
+                riskLevel: "High",
+                status: "ACTIVE"
+            },
+            {
+                id: 3,
+                fundName: "Sterling Debt Advantage Fund",
+                category: "Debt",
+                nav: 1054.89,
+                minInvestment: 1000,
+                oneYearReturns: 8.7,
+                riskLevel: "Low",
+                status: "ACTIVE"
+            },
+            {
+                id: 4,
+                fundName: "Sterling Hybrid Fund",
+                category: "Hybrid",
+                nav: 156.45,
+                minInvestment: 500,
+                oneYearReturns: 12.3,
+                riskLevel: "Medium",
+                status: "ACTIVE"
+            },
+            {
+                id: 5,
+                fundName: "Sterling Tax Saver Fund",
+                category: "ELSS",
+                nav: 89.76,
+                minInvestment: 500,
+                oneYearReturns: 16.8,
+                riskLevel: "High",
+                status: "ACTIVE"
+            },
+            {
+                id: 6,
+                fundName: "Sterling Liquid Fund",
+                category: "Liquid",
+                nav: 1005.34,
+                minInvestment: 10000,
+                oneYearReturns: 6.5,
+                riskLevel: "Low",
+                status: "INACTIVE"
+            }
+        ];
+        
+        async function loadFunds() {
+            try {
+                // Simulate API call with mock data
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                allFunds = mockMutualFunds;
+                displayFunds(allFunds);
+                updateStats();
+                
+                document.getElementById('loadingState').style.display = 'none';
+                document.getElementById('fundsTableWrapper').style.display = 'block';
+            } catch (error) {
+                console.error('Error loading funds:', error);
+                document.getElementById('loadingState').innerHTML = `
+                    <i class="fas fa-exclamation-circle" style="font-size: 48px; color: #ef4444; margin-bottom: 20px;"></i>
+                    <p style="color: #ef4444;">Failed to load mutual funds</p>
+                    <p style="font-size: 12px; margin-top: 10px;">${error.message}</p>
+                    <button class="btn btn-primary" onclick="loadFunds()" style="margin-top: 20px;">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                `;
+            }
+        }
+        
+        function displayFunds(funds) {
+            const tbody = document.getElementById('fundsTableBody');
+            tbody.innerHTML = '';
+            
+            funds.forEach((fund, index) => {
+                const tr = document.createElement('tr');
+                tr.style.animationDelay = `${index * 0.05}s`;
+                
+                const statusClass = fund.status === 'ACTIVE' ? 'status-active' : 'status-inactive';
+                const statusText = fund.status === 'ACTIVE' ? 'Active' : 'Inactive';
+                
+                const riskClass = fund.riskLevel === 'High' ? 'risk-high' : 
+                                 fund.riskLevel === 'Medium' ? 'risk-medium' : 'risk-low';
+                
+                tr.innerHTML = `
+                    <td>
+                        <div>
+                            <div style="font-weight: 600;">${fund.fundName || 'N/A'}</div>
+                            <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5);">ID: ${fund.id}</div>
+                        </div>
+                    </td>
+                    <td>${fund.category || 'N/A'}</td>
+                    <td>₹${(fund.nav || 0).toFixed(2)}</td>
+                    <td>₹${(fund.minInvestment || 0).toLocaleString()}</td>
+                    <td>${fund.oneYearReturns || 0}%</td>
+                    <td><span class="risk-badge ${riskClass}">${fund.riskLevel}</span></td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="action-btn action-btn-edit" onclick="editFund(${fund.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn action-btn-delete" onclick="deleteFund(${fund.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+        
+        function updateStats() {
+            const activeFunds = allFunds.filter(f => f.status === 'ACTIVE').length;
+            document.getElementById('totalFunds').textContent = allFunds.length;
+            document.getElementById('activeInvestments').textContent = Math.floor(Math.random() * 2000) + 500;
+            document.getElementById('totalAUM').textContent = '₹' + (Math.floor(Math.random() * 500000000) + 100000000).toLocaleString();
+        }
+        
+        function editFund(id) {
+            alert('Edit mutual fund functionality coming soon! Fund ID: ' + id);
+        }
+        
+        function deleteFund(id) {
+            if (confirm('Are you sure you want to remove this mutual fund?')) {
+                alert('Delete mutual fund functionality coming soon! Fund ID: ' + id);
+            }
+        }
+        
+        function createNewFund() {
+            alert('Add new mutual fund functionality coming soon!');
+        }
+        
+        function refreshFunds() {
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('fundsTableWrapper').style.display = 'none';
+            loadFunds();
+        }
+        
+        // Load funds on page load
+        loadFunds();
+    </script>
+    
+    <style>
+        .risk-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .risk-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        
+        .risk-medium {
+            background: rgba(251, 191, 36, 0.2);
+            color: #f59e0b;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        
+        .risk-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</body>
+</html>

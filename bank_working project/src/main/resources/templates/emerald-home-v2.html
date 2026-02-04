@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sterling International Bank - Nurturing Prosperity, Preserving Trust</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Fluid Animated Background */
+        .fluid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(45deg, #000000, #0a0a0a);
+        }
+        
+        .fluid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float-fluid 20s infinite ease-in-out;
+            opacity: 0.4;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #1e40af, transparent);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #3b82f6, transparent);
+            top: 50%;
+            right: -100px;
+            animation-delay: 7s;
+        }
+        
+        .orb-3 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #d97706, transparent);
+            bottom: -150px;
+            left: 30%;
+            animation-delay: 14s;
+        }
+        
+        @keyframes float-fluid {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(100px, -100px) scale(1.2);
+            }
+            66% {
+                transform: translate(-50px, 50px) scale(0.9);
+            }
+        }
+        
+        /* Glass Morphism Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 15px 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(30, 64, 175, 0.6));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 25px rgba(59, 130, 246, 1));
+            }
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #d97706);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn-glass {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #3b82f6;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-glass:hover {
+            background: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 60px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 5s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .glass-card:hover::before {
+            left: 100%;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.2);
+        }
+        
+        /* Calculator Section */
+        .calculator-section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .calc-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .calc-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-5px);
+        }
+        
+        .calc-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .calc-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.2), rgba(59, 130, 246, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #10b981;
+        }
+        
+        .calc-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .input-group {
+            margin-bottom: 24px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        
+        .result-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 10px 0;
+        }
+        
+        .result-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .result-item-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 5px;
+        }
+        
+        .result-item-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+        }
+        
+        /* Amortization Table */
+        .amortization-section {
+            margin-top: 30px;
+        }
+        
+        .amortization-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .amortization-table th,
+        .amortization-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .amortization-table th {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .amortization-table td {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .amortization-table tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        
+        @media (max-width: 1024px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fluid Background -->
+    <div class="fluid-bg">
+        <div class="fluid-orb orb-1"></div>
+        <div class="fluid-orb orb-2"></div>
+        <div class="fluid-orb orb-3"></div>
+    </div>
+    
+    <!-- Glass Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">STERLING</div>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#calculator">Calculator</a>
+                <a href="/fd-simulator/about">About</a>
+                <a href="/fd-simulator/login" class="btn-glass">Login</a>
+                <a href="/fd-simulator/register" class="btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Banking<br/>Redefined</h1>
+            <p class="hero-subtitle">Nurturing Prosperity, Preserving Trust. Sterling International Bank - Your partner in intelligent financial solutions.</p>
+            <div class="hero-cta">
+                <a href="/fd-simulator/register" class="btn-primary" style="padding: 16px 40px; font-size: 16px;">
+                    <i class="fas fa-rocket"></i> Start Your Journey
+                </a>
+                <a href="#calculator" class="btn-glass" style="padding: 16px 40px; font-size: 16px;">
+                    <i class="fas fa-calculator"></i> Try Calculator
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us Section -->
+    <section class="calculator-section" id="features">
+        <h2 class="section-title">Why Choose Sterling International?</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 80px;">
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">🔒</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">Bank-Grade Security</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">256-bit encryption, multi-factor authentication, and RBI-compliant security protocols protect your assets 24/7.</p>
+            </div>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">⚡</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">Instant Approvals</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Get loan approvals in minutes, not days. Our AI-powered system processes applications instantly.</p>
+            </div>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">💰</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">Best Interest Rates</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Competitive FD rates up to 7.5% p.a. and lowest loan rates starting from 8.5% p.a.</p>
+            </div>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">🌍</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">Multi-Currency Support</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Transact in 9 major currencies including INR, USD, EUR, GBP, and more.</p>
+            </div>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">📱</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">Digital First</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Complete banking experience on your phone. Open accounts, apply for loans, invest - all digitally.</p>
+            </div>
+            
+            <div class="glass-card" style="text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 20px;">🏆</div>
+                <h3 style="font-size: 24px; margin-bottom: 15px; color: #10b981;">RBI Approved</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.6;">Fully licensed and regulated by Reserve Bank of India. DICGC insured up to ₹5 lakhs.</p>
+            </div>
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 60px;">Our Services</h2>
+        
+        <div class="calculator-grid">
+            <!-- Fixed Deposits -->
+            <div class="calc-card" onclick="window.location.href='/fd-simulator/fd-calculator'" style="cursor: pointer;">
+                <div class="calc-header">
+                    <div class="calc-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <h3>Fixed Deposits</h3>
+                </div>
+                
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; line-height: 1.6;">
+                    Secure your future with our high-yield fixed deposits. Earn up to 7.5% p.a. with flexible tenure options from 6 months to 10 years.
+                </p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Interest Rate</span>
+                        <span style="color: #3b82f6; font-weight: 700;">Up to 7.5% p.a.</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Minimum Amount</span>
+                        <span style="color: #3b82f6; font-weight: 700;">₹10,000</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Tenure</span>
+                        <span style="color: #3b82f6; font-weight: 700;">6 months - 10 years</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">
+                    <i class="fas fa-calculator"></i> Calculate Returns
+                </button>
+            </div>
+            
+            <!-- Loans -->
+            <div class="calc-card" onclick="window.location.href='/fd-simulator/loan-calculator'" style="cursor: pointer;">
+                <div class="calc-header">
+                    <div class="calc-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>Personal & Business Loans</h3>
+                </div>
+                
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; line-height: 1.6;">
+                    Quick loans for all your needs. Personal, home, auto, education, business, and gold loans with instant approval and minimal documentation.
+                </p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Interest Rate</span>
+                        <span style="color: #3b82f6; font-weight: 700;">From 8.5% p.a.</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Loan Amount</span>
+                        <span style="color: #3b82f6; font-weight: 700;">Up to ₹50 Lakhs</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Approval Time</span>
+                        <span style="color: #3b82f6; font-weight: 700;">Within 24 hours</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">
+                    <i class="fas fa-calculator"></i> Calculate EMI
+                </button>
+            </div>
+            
+            <!-- Mutual Funds -->
+            <div class="calc-card" onclick="window.location.href='/fd-simulator/mutual-funds'" style="cursor: pointer;">
+                <div class="calc-header">
+                    <div class="calc-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Mutual Funds</h3>
+                </div>
+                
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; line-height: 1.6;">
+                    Grow your wealth with our curated mutual fund portfolio. Equity, debt, hybrid funds with expert guidance and zero commission.
+                </p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Expected Returns</span>
+                        <span style="color: #3b82f6; font-weight: 700;">12-15% p.a.</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Minimum Investment</span>
+                        <span style="color: #3b82f6; font-weight: 700;">₹500/month</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Fund Options</span>
+                        <span style="color: #3b82f6; font-weight: 700;">500+ Funds</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">
+                    <i class="fas fa-chart-pie"></i> Explore Funds
+                </button>
+            </div>
+            
+            <!-- Insurance -->
+            <div class="calc-card" onclick="window.location.href='/fd-simulator/insurance'" style="cursor: pointer;">
+                <div class="calc-header">
+                    <div class="calc-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Insurance Plans</h3>
+                </div>
+                
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px; line-height: 1.6;">
+                    Comprehensive insurance coverage for life, health, vehicle, and property. Protect what matters most with our tailored insurance solutions.
+                </p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Coverage</span>
+                        <span style="color: #3b82f6; font-weight: 700;">Up to ₹1 Crore</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Premium</span>
+                        <span style="color: #3b82f6; font-weight: 700;">From ₹500/month</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255, 255, 255, 0.6);">Plan Types</span>
+                        <span style="color: #3b82f6; font-weight: 700;">Life, Health, Auto, Home</span>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" style="width: 100%; margin-top: 20px; padding: 14px;">
+                    <i class="fas fa-shield-alt"></i> Get Covered
+                </button>
+            </div>
+        </div>
+        
+        <!-- Amortization Table -->
+        <div id="amortizationSection" class="glass-card" style="display: none;">
+            <h3 style="margin-bottom: 20px; color: #10b981;">📊 Loan Amortization Schedule</h3>
+            <div style="overflow-x: auto;">
+                <table class="amortization-table" id="amortizationTable">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>EMI</th>
+                            <th>Principal</th>
+                            <th>Interest</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="amortizationBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        function calculateFD() {
+            const amount = parseFloat(document.getElementById('fdAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('fdRate').value) || 0;
+            const tenure = parseFloat(document.getElementById('fdTenure').value) || 0;
+            const currency = document.getElementById('fdCurrency').value;
+            
+            const symbols = {
+                'INR': '₹', 'USD': '$', 'EUR': '€', 'GBP': '£',
+                'JPY': '¥', 'CNY': '¥', 'SGD': 'S$', 'AUD': 'A$'
+            };
+            const symbol = symbols[currency] || '₹';
+            
+            const interest = (amount * rate * tenure) / (12 * 100);
+            const maturity = amount + interest;
+            
+            document.getElementById('fdPrincipal').textContent = symbol + amount.toLocaleString();
+            document.getElementById('fdInterest').textContent = symbol + Math.round(interest).toLocaleString();
+            document.getElementById('fdMaturity').textContent = symbol + Math.round(maturity).toLocaleString();
+        }
+        
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('loanRate').value) / 12 / 100;
+            const tenure = parseFloat(document.getElementById('loanTenure').value) || 0;
+            const currency = document.getElementById('loanCurrency').value;
+            
+            const symbols = {
+                'INR': '₹', 'USD': '$', 'EUR': '€', 'GBP': '£',
+                'JPY': '¥', 'CNY': '¥', 'SGD': 'S$', 'AUD': 'A$'
+            };
+            const symbol = symbols[currency] || '₹';
+            
+            const emi = principal * rate * Math.pow(1 + rate, tenure) / (Math.pow(1 + rate, tenure) - 1);
+            const totalAmount = emi * tenure;
+            const totalInterest = totalAmount - principal;
+            
+            document.getElementById('loanPrincipal').textContent = symbol + principal.toLocaleString();
+            document.getElementById('loanEMI').textContent = symbol + Math.round(emi).toLocaleString();
+            document.getElementById('loanInterest').textContent = symbol + Math.round(totalInterest).toLocaleString();
+        }
+        
+        function showAmortization() {
+            const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const annualRate = parseFloat(document.getElementById('loanRate').value);
+            const rate = annualRate / 12 / 100;
+            const tenure = parseFloat(document.getElementById('loanTenure').value) || 0;
+            const currency = document.getElementById('loanCurrency').value;
+            
+            const symbols = {
+                'INR': '₹', 'USD': '$', 'EUR': '€', 'GBP': '£',
+                'JPY': '¥', 'CNY': '¥', 'SGD': 'S$', 'AUD': 'A$'
+            };
+            const symbol = symbols[currency] || '₹';
+            
+            const emi = principal * rate * Math.pow(1 + rate, tenure) / (Math.pow(1 + rate, tenure) - 1);
+            
+            let balance = principal;
+            let html = '';
+            
+            for (let month = 1; month <= Math.min(tenure, 12); month++) {
+                const interestPayment = balance * rate;
+                const principalPayment = emi - interestPayment;
+                balance -= principalPayment;
+                
+                html += `
+                    <tr>
+                        <td>${month}</td>
+                        <td>${symbol}${Math.round(emi).toLocaleString()}</td>
+                        <td>${symbol}${Math.round(principalPayment).toLocaleString()}</td>
+                        <td>${symbol}${Math.round(interestPayment).toLocaleString()}</td>
+                        <td>${symbol}${Math.round(balance).toLocaleString()}</td>
+                    </tr>
+                `;
+            }
+            
+            document.getElementById('amortizationBody').innerHTML = html;
+            document.getElementById('amortizationSection').style.display = 'block';
+            document.getElementById('amortizationSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Initialize calculations
+        calculateFD();
+        calculateLoan();
+    </script>
+</body>
+</html>
